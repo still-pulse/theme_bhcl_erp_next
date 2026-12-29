@@ -3,6 +3,13 @@
 Histórico reconstruído de `git tag` e `git log` do app (somente leitura) e conferido com os arquivos; as entradas
 descrevem o assunto das mensagens de commit e do diff, e nada além disso. As datas são as do commit marcado pela tag.
 
+## v2.0.2 — correção urgente do login
+
+"Esqueceu a senha?", login social e "Inscrever-se" passam a funcionar; antes eram `href="#"` e botões sem ação. Os
+botões sociais seguem as Social Login Key configuradas. "Entrar com CPF" (rota `/entrar` inexistente, 404) e "Suporte
+TI" (sem destino) saem da tela. Layout de uma coluna no celular e no tablet. O `redirect-to` de quem já está logado
+passa a ser validado pelo Frappe.
+
 ## v2.0.1 — correção de menus e sidebar mobile (Liquid Glass)
 
 Menus contextuais (`.dropdown-menu`, popover, awesomplete) com fundo sólido nos temas claro e escuro: o

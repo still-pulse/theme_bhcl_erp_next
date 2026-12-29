@@ -38,10 +38,12 @@ Repositório: [still-pulse/theme_bhcl_erp_next](https://github.com/still-pulse/t
 - **Login customizado** (`www/login.html` + `www/login.py`): tela de duas colunas em HTML e estilos inline, com faixa
   "portal exclusivo dos projetos vinculados ao Núcleo Alphaville", menu (Trabalhe Conosco, Institucional, Unidades),
   logotipo (`public/images/bhcl_logo.png`) e rodapé com Termos e Privacidade. O formulário autentica por
-  `POST /` com `cmd=login`, mostra/oculta a senha e respeita `redirect-to`. Abaixo de Entrar há o link
-  **Entrar com CPF** → `/entrar` (Minha área / `bhcl_site`). `login.py` não deixa a página em cache e
-  redireciona quem já está logado (para `redirect-to`, o caminho padrão do app, `/app` ou a home do site para
-  Website User).
+  `POST /` com `cmd=login`, mostra/oculta a senha e respeita `redirect-to`. "Esqueceu a senha?" (`/login#forgot`)
+  envia o link de redefinição e "Inscrever-se" (`/login#signup`) cria a conta; o segundo só aparece com o cadastro
+  liberado em Website Settings. Os botões de login social (Google, Office 365, ...) vêm das **Social Login Key**
+  habilitadas e com credenciais; sem nenhuma, o bloco não aparece. Até 1099px a tela tem uma coluna, sem o painel
+  verde. `login.py` reaproveita o contexto do login do Frappe (`frappe.www.login`), que valida o `redirect-to` e
+  redireciona quem já está logado.
 - **Traduções pt-BR** (`translations/pt-BR.csv` e `pt.csv`): **745 entradas** cada (747 linhas; algumas têm quebra de
   linha), em português do Brasil, com os dois arquivos idênticos (o `pt.csv` é cópia, como fallback do idioma
   `pt`). Cobrem Estoque, Compras (Material Request, RFQ, Supplier Quotation, Purchase Order/Receipt/Invoice), formatos
@@ -121,9 +123,8 @@ altera o Desk** (nem tem `app_include_*`). O `login.html` estende `templates/bas
 visual do `bhcl_site`. Os links do login (`/institucional`, `/unidades`, `/jobs`, `/termos`, `/privacidade`) apontam
 para páginas públicas servidas pelo `bhcl_site` e por `Web Page` do Desk; sem o `bhcl_site`, esses links dão 404.
 
-Pendências visíveis no `login.html`: "Suporte TI", "Esqueceu a senha?" e "Inscrever-se" não têm destino
-(`href="#"` ou sem link) e os botões "Entrar com Google" e "Entrar com Office 365" não têm ação. A tela de `/login`
-não oferece login social nem login por CPF (o `bhcl_site` documenta o link "Entrar com CPF" como falta aqui).
+Pendências do `/login`: "Suporte TI" e "Entrar com CPF" foram retirados na v2.0.2 porque não funcionavam (sem destino
+definido e `/entrar` inexistente na produção). Voltam quando houver um canal de suporte e quando a rota for publicada.
 
 ## Desenvolvimento
 
