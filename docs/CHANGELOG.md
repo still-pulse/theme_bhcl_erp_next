@@ -3,6 +3,11 @@
 Histórico reconstruído de `git tag` e `git log` do app (somente leitura) e conferido com os arquivos; as entradas
 descrevem o assunto das mensagens de commit e do diff, e nada além disso. As datas são as do commit marcado pela tag.
 
+## v2.0.3 — login original do Frappe
+
+Remove `www/login.html` e `www/login.py`. Login, recuperação de senha e cadastro voltam a ser as páginas originais do
+Frappe, sem layout próprio. Substitui a correção da v2.0.2.
+
 ## v2.0.2 — correção urgente do login
 
 "Esqueceu a senha?", login social e "Inscrever-se" passam a funcionar; antes eram `href="#"` e botões sem ação. Os
