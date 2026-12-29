@@ -46,7 +46,7 @@ Repositório: [still-pulse/theme_bhcl_erp_next](https://github.com/still-pulse/t
   linha), em português do Brasil, com os dois arquivos idênticos (o `pt.csv` é cópia, como fallback do idioma
   `pt`). Cobrem Estoque, Compras (Material Request, RFQ, Supplier Quotation, Purchase Order/Receipt/Invoice), formatos
   de badge (`{} To Receive` → `{} A receber`), rótulos de workspace e da UI do Desk.
-- **Scripts** (`scripts/`, 9 arquivos): utilitários manuais de localização, ver [Scripts](#scripts).
+- **Scripts** (`scripts/`, 4 arquivos): utilitários manuais de localização, ver [Scripts](#scripts).
 
 ## Requisitos
 
@@ -86,29 +86,21 @@ valor atual vem da v1.0.9).
 
 ### Traduções
 
-Os CSVs são carregados pelo Frappe como traduções do app. Para gravá-las como registros de `Translation` no site
-(necessário para chaves que o carregamento por app não cobre), use o `upsert_translations.py`. Ao acrescentar um
+Os CSVs são carregados pelo Frappe como traduções do app. Ao acrescentar um
 rótulo, edite os **dois** CSVs; o teste `test_traducoes_compras.py` do `integracoes_customizadas` lê esses arquivos.
 
 ### Scripts
 
 São rotinas avulsas para `bench --site <site> console` ou `python`, escritas para o ambiente de quem as criou: abrem
-o site com `frappe.init` depois de `os.chdir("/home/frappe/frappe-bench/sites")`. Quatro têm o site fixo
-(`osscesariolange.erpnext.com`, `audit`, `dump`, `fix_stock`, `upsert`), um usa `frontend` (`inspect_buying_shortcuts`) e
-três leem a variável `SITE` (padrão `frontend`). Confira o site antes de rodar: os `fix_*` e o `upsert` **gravam**
-no banco (`Translation`, `Workspace`, `Number Card`, `Dashboard Chart`) e fazem `frappe.db.commit()`.
+o site com `frappe.init` depois de `os.chdir("/home/frappe/frappe-bench/sites")`. `audit` e `dump` têm o site fixo
+(`osscesariolange.erpnext.com`) e `inspect_buying_shortcuts` usa `frontend`. Confira o site antes de rodar.
 
 | Script | O que faz |
 | --- | --- |
 | `build_pt_translations.py` | Gera `pt-BR.csv` e `pt.csv` a partir da lista `TRANSLATIONS` do próprio arquivo (461 chaves distintas). Não toca no banco. |
-| `upsert_translations.py` | Grava as linhas de `pt-BR.csv` como `Translation` pt-BR (cria ou atualiza), corrige "Warehouse" → "Armazém" e limpa o cache. |
 | `audit_translations.py` | Somente leitura: idioma do sistema e dos usuários, Workspace Stock, traduções faltantes, DocTypes e relatórios do Estoque sem tradução. |
 | `dump_stock_workspace.py` | Somente leitura: imprime nome, título, módulo e blocos de conteúdo do Workspace Stock. |
 | `inspect_buying_shortcuts.py` | Somente leitura: confere se formatos de badge (`{} To Receive`...) estão no dicionário pt-BR e lista atalhos dos Workspaces de compras. |
-| `fix_stock_workspace_pt.py` | Localiza o Workspace Stock: Number Cards, Dashboard Chart, atalhos, links e conteúdo. |
-| `fix_accounting_workspace_pt.py` | Idem para Accounting, Payables, Receivables e Financial Reports. |
-| `fix_users_payroll_crm_pt.py` | Idem para Users, Build, Tools, Integrations, Payroll, Salary Payout, Tax & Benefits, Employee Lifecycle, CRM, Support e Selling. |
-| `fix_workspace_badges_pt.py` | Traduz o `format` dos atalhos (badges) de todos os Workspaces públicos e do Buying. |
 
 > O `build_pt_translations.py` está defasado em relação aos CSVs: tem 461 chaves, os arquivos têm 745 (as 240 linhas
 > da v1.0.6 foram acrescentadas direto nos CSVs). Rodá-lo **sobrescreve** `pt-BR.csv` e `pt.csv` e perde essas
@@ -132,7 +124,7 @@ bhcl_theme/
 ├── AGENTS.md, CLAUDE.md           instruções para agentes
 ├── ci/                            comandos do CI (ci.sh, igual em todos os apps, e app.sh)
 ├── docs/CHANGELOG.md              histórico por versão
-├── scripts/                       9 utilitários de tradução e Workspace
+├── scripts/                       4 utilitários de tradução e Workspace
 ├── .github/workflows/             linter.yml (commitlint, pre-commit, Semgrep, pip-audit) e ci.yml (testes)
 ├── .pre-commit-config.yaml, .eslintrc, .editorconfig, commitlint.config.js
 └── bhcl_theme/
