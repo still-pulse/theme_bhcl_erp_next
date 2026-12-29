@@ -99,6 +99,7 @@ HEADER_HTML = {
 	"Shortcuts": "Atalhos",
 }
 
+
 def upsert_translation(src: str, tgt: str) -> str:
 	rows = frappe.db.sql(
 		"""
@@ -111,9 +112,7 @@ def upsert_translation(src: str, tgt: str) -> str:
 	)
 	if rows:
 		if rows[0].translated_text != tgt:
-			frappe.db.set_value(
-				"Translation", rows[0].name, "translated_text", tgt, update_modified=False
-			)
+			frappe.db.set_value("Translation", rows[0].name, "translated_text", tgt, update_modified=False)
 			return "updated"
 		return "ok"
 	frappe.get_doc(
@@ -125,6 +124,7 @@ def upsert_translation(src: str, tgt: str) -> str:
 		}
 	).insert(ignore_permissions=True)
 	return "created"
+
 
 def fix_workspace(name: str) -> int:
 	if not frappe.db.exists("Workspace", name):
@@ -152,12 +152,8 @@ def fix_workspace(name: str) -> int:
 				link.label = new
 				changes += 1
 				if doc.content and link.type == "Card Break":
-					doc.content = doc.content.replace(
-						f'"card_name": "{old}"', f'"card_name": "{new}"'
-					)
-					doc.content = doc.content.replace(
-						f'"card_name": "{old}"', f'"card_name": "{new}"'
-					)
+					doc.content = doc.content.replace(f'"card_name": "{old}"', f'"card_name": "{new}"')
+					doc.content = doc.content.replace(f'"card_name": "{old}"', f'"card_name": "{new}"')
 
 	for nc in doc.number_cards or []:
 		if nc.label in NUMBER_CARD_LABELS:
@@ -212,14 +208,13 @@ def fix_workspace(name: str) -> int:
 				print(f"  {name} content card_name {en!r} -> {pt!r}")
 				changes += 1
 			if f'"shortcut_name": "{en}"' in doc.content:
-				doc.content = doc.content.replace(
-					f'"shortcut_name": "{en}"', f'"shortcut_name": "{pt}"'
-				)
+				doc.content = doc.content.replace(f'"shortcut_name": "{en}"', f'"shortcut_name": "{pt}"')
 				changes += 1
 
 	if changes:
 		doc.save(ignore_permissions=True)
 	return changes
+
 
 def main():
 	os.chdir("/home/frappe/frappe-bench/sites")
@@ -246,6 +241,7 @@ def main():
 	print(f"workspace field changes: {total}")
 	print("done")
 	frappe.destroy()
+
 
 if __name__ == "__main__":
 	main()

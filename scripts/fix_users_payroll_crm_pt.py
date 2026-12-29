@@ -69,7 +69,6 @@ TRANSLATIONS: dict[str, str] = {
 	"Prospect": "Prospecto",
 	"{} Assigned": "{} Atribuídos",
 	"{} Open": "{} Em aberto",
-	"Your Shortcuts": "Seus atalhos",
 }
 
 DIRECT: dict[str, str] = {
@@ -130,6 +129,7 @@ WORKSPACES = [
 	"Selling",
 ]
 
+
 def upsert_translation(src: str, tgt: str) -> str:
 	rows = frappe.db.sql(
 		"""
@@ -142,9 +142,7 @@ def upsert_translation(src: str, tgt: str) -> str:
 	)
 	if rows:
 		if rows[0].translated_text != tgt:
-			frappe.db.set_value(
-				"Translation", rows[0].name, "translated_text", tgt, update_modified=False
-			)
+			frappe.db.set_value("Translation", rows[0].name, "translated_text", tgt, update_modified=False)
 			return "updated"
 		return "ok"
 	frappe.get_doc(
@@ -156,6 +154,7 @@ def upsert_translation(src: str, tgt: str) -> str:
 		}
 	).insert(ignore_permissions=True)
 	return "created"
+
 
 def fix_workspace(name: str) -> int:
 	if not frappe.db.exists("Workspace", name):
@@ -199,9 +198,7 @@ def fix_workspace(name: str) -> int:
 				nc.label = new
 				n += 1
 			if nc.number_card_name and frappe.db.exists("Number Card", nc.number_card_name):
-				frappe.db.set_value(
-					"Number Card", nc.number_card_name, "label", new, update_modified=False
-				)
+				frappe.db.set_value("Number Card", nc.number_card_name, "label", new, update_modified=False)
 
 	for ch in doc.charts or []:
 		key = ch.label or ch.chart_name
@@ -241,6 +238,7 @@ def fix_workspace(name: str) -> int:
 		doc.save(ignore_permissions=True)
 	return n
 
+
 def main():
 	os.chdir("/home/frappe/frappe-bench/sites")
 	frappe.init(site=SITE)
@@ -272,6 +270,7 @@ def main():
 	print(f"workspace changes: {total}")
 	print("done")
 	frappe.destroy()
+
 
 if __name__ == "__main__":
 	main()

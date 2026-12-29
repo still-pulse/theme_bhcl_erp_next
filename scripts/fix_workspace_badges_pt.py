@@ -44,6 +44,7 @@ TRANSLATIONS: list[tuple[str, str]] = [
 	("Closed", "Fechado"),
 ]
 
+
 def _norm_format(fmt: str) -> str:
 	if not fmt:
 		return fmt
@@ -51,6 +52,7 @@ def _norm_format(fmt: str) -> str:
 	if fmt.startswith("{}"):
 		fmt = re.sub(r"^\{\}\s+", "{} ", fmt)
 	return fmt
+
 
 def upsert_translation(src: str, tgt: str) -> str:
 	rows = frappe.db.sql(
@@ -64,9 +66,7 @@ def upsert_translation(src: str, tgt: str) -> str:
 	)
 	if rows:
 		if rows[0].translated_text != tgt:
-			frappe.db.set_value(
-				"Translation", rows[0].name, "translated_text", tgt, update_modified=False
-			)
+			frappe.db.set_value("Translation", rows[0].name, "translated_text", tgt, update_modified=False)
 			return "updated"
 		return "ok"
 	frappe.get_doc(
@@ -78,6 +78,7 @@ def upsert_translation(src: str, tgt: str) -> str:
 		}
 	).insert(ignore_permissions=True)
 	return "created"
+
 
 def main():
 	os.chdir("/home/frappe/frappe-bench/sites")
@@ -132,6 +133,7 @@ def main():
 				print("Buying:", s.label, "=>", repr(s.format))
 	print("done")
 	frappe.destroy()
+
 
 if __name__ == "__main__":
 	main()
