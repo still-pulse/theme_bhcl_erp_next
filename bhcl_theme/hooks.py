@@ -1,7 +1,7 @@
 app_name = "bhcl_theme"
 app_title = "BHCL Theme"
 app_publisher = "Gregory Cardoso"
-app_description = "Tema visual do Desk (CSS, login customizado, traducoes pt-BR) do Next BHCL"
+app_description = "Tema visual do Desk (CSS, traducoes pt-BR) do Next BHCL"
 app_email = "gregorycardosogravinez@gmail.com"
 app_license = "mit"
 

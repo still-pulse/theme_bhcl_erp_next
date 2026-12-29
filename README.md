@@ -1,8 +1,8 @@
 # BHCL Theme (`bhcl_theme`)
 
 App Frappe v15 com a **identidade visual do Desk** do Next BHCL (Beneficência Hospitalar de Cesário Lange): tema CSS
-em teal, notificações em três níveis, a página `/login` customizada e as traduções pt-BR. Não tem DocTypes, patches
-nem código de servidor além do `www/login.py`.
+em teal, notificações em três níveis e as traduções pt-BR. Não tem DocTypes, patches, páginas web nem código de
+servidor.
 
 Repositório: [still-pulse/theme_bhcl_erp_next](https://github.com/still-pulse/theme_bhcl_erp_next). Versão atual:
 **1.0.11** (`bhcl_theme/__init__.py`, tag `v1.0.11`).
@@ -35,13 +35,6 @@ Repositório: [still-pulse/theme_bhcl_erp_next](https://github.com/still-pulse/t
     voltar à aba. Só ativa se o sino existir (notificações ligadas nas Desk Settings) e o usuário não for Guest.
   - `frappe.utils.set_title` é envelopado para tirar prefixos `(n)` já aplicados, evitando `(1) (1) ...` ao voltar a
     uma rota.
-- **Login customizado** (`www/login.html` + `www/login.py`): tela de duas colunas em HTML e estilos inline, com faixa
-  "portal exclusivo dos projetos vinculados ao Núcleo Alphaville", menu (Trabalhe Conosco, Institucional, Unidades),
-  logotipo (`public/images/bhcl_logo.png`) e rodapé com Termos e Privacidade. O formulário autentica por
-  `POST /` com `cmd=login`, mostra/oculta a senha e respeita `redirect-to`. Abaixo de Entrar há o link
-  **Entrar com CPF** → `/entrar` (Minha área / `bhcl_site`). `login.py` não deixa a página em cache e
-  redireciona quem já está logado (para `redirect-to`, o caminho padrão do app, `/app` ou a home do site para
-  Website User).
 - **Traduções pt-BR** (`translations/pt-BR.csv` e `pt.csv`): **745 entradas** cada (747 linhas; algumas têm quebra de
   linha), em português do Brasil, com os dois arquivos idênticos (o `pt.csv` é cópia, como fallback do idioma
   `pt`). Cobrem Estoque, Compras (Material Request, RFQ, Supplier Quotation, Purchase Order/Receipt/Invoice), formatos
@@ -116,14 +109,9 @@ no banco (`Translation`, `Workspace`, `Number Card`, `Dashboard Chart`) e fazem 
 
 ## Relação com o `bhcl_site`
 
-O tema do Desk e a página `/login` ficam **aqui**; o `bhcl_site` cuida do site público e da área logada e **não
-altera o Desk** (nem tem `app_include_*`). O `login.html` estende `templates/base.html` direto e não recebe a camada
-visual do `bhcl_site`. Os links do login (`/institucional`, `/unidades`, `/jobs`, `/termos`, `/privacidade`) apontam
-para páginas públicas servidas pelo `bhcl_site` e por `Web Page` do Desk; sem o `bhcl_site`, esses links dão 404.
-
-Pendências visíveis no `login.html`: "Suporte TI", "Esqueceu a senha?" e "Inscrever-se" não têm destino
-(`href="#"` ou sem link) e os botões "Entrar com Google" e "Entrar com Office 365" não têm ação. A tela de `/login`
-não oferece login social nem login por CPF (o `bhcl_site` documenta o link "Entrar com CPF" como falta aqui).
+O tema do Desk fica **aqui**; o `bhcl_site` cuida do site público e da área logada e **não altera o Desk** (nem tem
+`app_include_*`). Login, recuperação de senha e cadastro (`/login`, `/update-password`) são as páginas originais do
+Frappe: não crie `www/login.*` neste app.
 
 ## Desenvolvimento
 
@@ -140,16 +128,15 @@ bhcl_theme/
     ├── public/css/                desk_theme.css, desk_controls.css
     ├── public/js/                 desk_theme.js
     ├── public/images/             bhcl_logo.png
-    ├── translations/              pt-BR.csv, pt.csv (745 entradas)
-    └── www/                       login.html, login.py
+    └── translations/              pt-BR.csv, pt.csv (745 entradas)
 ```
 
 A pasta `bhcl_theme/bhcl_theme/` (módulo Frappe) só tem `__init__.py`.
 
 ### Testes
 
-**O app não tem testes** (nenhum arquivo em `git ls-files` com "test" no caminho). Alterações no tema e na tela de
-login são conferidas à mão no navegador (Desk e `/login`, em celular e desktop). Para validar as traduções existe o
+**O app não tem testes** (nenhum arquivo em `git ls-files` com "test" no caminho). Alterações no tema são
+conferidas à mão no navegador (Desk, em celular e desktop). Para validar as traduções existe o
 `test_traducoes_compras.py` do `integracoes_customizadas`:
 
 ```bash
