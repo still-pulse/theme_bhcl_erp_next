@@ -176,4 +176,5 @@ convencionais), além do `semgrep scan` completo em Python 3.12. O `pyproject.to
 
 ## Licença
 
-MIT, conforme `app_license = "mit"` no `hooks.py`. O repositório não tem arquivo de licença (`LICENSE`/`license.txt`).
+Proprietária. Copyright (c) 2026 StillPulse Tecnologia LTDA and contributors. Ver [license.txt](license.txt), que também
+trata das versões anteriores, declaradas sob MIT.

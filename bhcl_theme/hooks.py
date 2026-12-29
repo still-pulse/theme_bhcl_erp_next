@@ -1,9 +1,9 @@
 app_name = "bhcl_theme"
 app_title = "BHCL Theme"
-app_publisher = "Gregory Cardoso"
-app_description = "Tema visual do Desk (CSS, login customizado, traducoes pt-BR) do Next BHCL"
+app_publisher = "StillPulse Tecnologia LTDA"
+app_description = "Desk theme (CSS), custom login page and pt-BR translations"
 app_email = "gregorycardosogravinez@gmail.com"
-app_license = "mit"
+app_license = "Proprietary"
 
 required_apps = ["frappe/frappe@version-15"]
 
