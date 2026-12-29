@@ -52,7 +52,7 @@ Repositório: [still-pulse/theme_bhcl_erp_next](https://github.com/still-pulse/t
 
 - Frappe v15 (`frappe>=15.0.0,<16.0.0`, em `[tool.bench.frappe-dependencies]` do `pyproject.toml`) e Python ≥ 3.11
   (`requires-python`).
-- Não declara `required_apps` no `hooks.py` e não importa nenhum outro app. O `pyproject.toml` não lista dependências
+- `required_apps` no `hooks.py`: só o Frappe (`frappe/frappe@version-15`). Não importa nenhum outro app. O `pyproject.toml` não lista dependências
   Python de runtime (`dependencies` só traz um comentário).
 - O JS cita o DocType `PDF OCR Document` do app opcional `pdf_ocr` (lista `INFO_DOCTYPES`); sem esse app, nada muda.
 
@@ -129,10 +129,11 @@ não oferece login social nem login por CPF (o `bhcl_site` documenta o link "Ent
 
 ```text
 bhcl_theme/
-├── CLAUDE.md                      instruções para agentes (local, ignorado pelo git)
+├── AGENTS.md, CLAUDE.md           instruções para agentes
+├── ci/                            comandos do CI (ci.sh, igual em todos os apps, e app.sh)
 ├── docs/CHANGELOG.md              histórico por versão
 ├── scripts/                       9 utilitários de tradução e Workspace
-├── .github/workflows/linter.yml   commitlint, pre-commit/ruff, Semgrep e pip-audit (só em PR)
+├── .github/workflows/             linter.yml (commitlint, pre-commit, Semgrep, pip-audit) e ci.yml (testes)
 ├── .pre-commit-config.yaml, .eslintrc, .editorconfig, commitlint.config.js
 └── bhcl_theme/
     ├── hooks.py                   app_include_css/js e cache-buster
@@ -140,7 +141,8 @@ bhcl_theme/
     ├── public/css/                desk_theme.css, desk_controls.css
     ├── public/js/                 desk_theme.js
     ├── public/images/             bhcl_logo.png
-    ├── translations/              pt-BR.csv, pt.csv (745 entradas)
+    ├── tests/                     testes de servidor
+    ├── translations/              pt-BR.csv, pt.csv
     └── www/                       login.html, login.py
 ```
 
@@ -148,8 +150,13 @@ A pasta `bhcl_theme/bhcl_theme/` (módulo Frappe) só tem `__init__.py`.
 
 ### Testes
 
-**O app não tem testes** (nenhum arquivo em `git ls-files` com "test" no caminho). Alterações no tema e na tela de
-login são conferidas à mão no navegador (Desk e `/login`, em celular e desktop). Para validar as traduções existe o
+Os testes de servidor ficam em `bhcl_theme/tests/` (página `/login`, assets incluídos no Desk e traduções):
+
+```bash
+bench --site <site de teste> run-tests --app bhcl_theme
+```
+
+O tema (CSS e JS) é conferido à mão no navegador (Desk e `/login`, em celular e desktop). Há também o
 `test_traducoes_compras.py` do `integracoes_customizadas`:
 
 ```bash
@@ -159,15 +166,13 @@ bench --site dev run-tests --module integracoes_customizadas.integracoes_customi
 ### Lint
 
 `.pre-commit-config.yaml` e o workflow rodam ruff, ruff-format, prettier, eslint e commitlint (mensagens
-convencionais). O `pyproject.toml` configura o ruff (tabs, `line-length = 110`, `target-version = "py311"`). Em
-2026-10-31, `env/bin/ruff check scripts bhcl_theme` aponta 1 erro (F601, chave repetida `"Your Shortcuts"` em
-`scripts/fix_users_payroll_crm_pt.py:72`) e `ruff format --check` reformataria 5 arquivos. O CI roda em Python 3.10,
-enquanto o app pede ≥ 3.11.
+convencionais), além do `semgrep scan` completo em Python 3.12. O `pyproject.toml` configura o ruff (tabs,
+`line-length = 110`, `target-version = "py311"`). Os comandos estão em `ci/ci.sh`.
 
 ## Documentação
 
 - [docs/CHANGELOG.md](docs/CHANGELOG.md): histórico por versão, com os limites do git.
-- Visão geral dos apps e das dependências entre eles: `CLAUDE.md` na raiz da bench.
+- Regras comuns aos apps: ver [AGENTS.md](AGENTS.md).
 
 ## Licença
 

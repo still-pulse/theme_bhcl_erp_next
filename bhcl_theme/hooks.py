@@ -5,6 +5,8 @@ app_description = "Tema visual do Desk (CSS, login customizado, traducoes pt-BR)
 app_email = "gregorycardosogravinez@gmail.com"
 app_license = "mit"
 
+required_apps = ["frappe/frappe@version-15"]
+
 app_include_css = [
 	"/assets/bhcl_theme/css/desk_theme.css?v=20261109a",
 	"/assets/bhcl_theme/css/desk_controls.css?v=20261109a",
