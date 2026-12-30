@@ -230,8 +230,14 @@ TRANSLATIONS: list[tuple[str, str]] = [
 	("Inspection Required Before Delivery", "Inspeção obrigatória antes da entrega"),
 	("Sample Size", "Tamanho da amostra"),
 	("Inspection Type", "Tipo de inspeção"),
-	("Action if Quality Inspection is rejected before delivery", "Ação se a inspeção for rejeitada antes da entrega"),
-	("Action if Quality Inspection is rejected before purchase", "Ação se a inspeção for rejeitada antes da compra"),
+	(
+		"Action if Quality Inspection is rejected before delivery",
+		"Ação se a inspeção for rejeitada antes da entrega",
+	),
+	(
+		"Action if Quality Inspection is rejected before purchase",
+		"Ação se a inspeção for rejeitada antes da compra",
+	),
 	("Stock Frozen Upto", "Estoque congelado até"),
 	("Stock Frozen Upto Days", "Dias de congelamento de estoque"),
 	("Role Allowed to Edit Frozen Stock", "Função permitida a editar estoque congelado"),
@@ -466,11 +472,13 @@ TRANSLATIONS: list[tuple[str, str]] = [
 	("Stock", "Estoque"),
 ]
 
+
 def to_csv_line(src: str, tgt: str) -> str:
 	def esc(s: str) -> str:
 		return '"' + s.replace('"', '""') + '"'
 
 	return f"{esc(src)},{esc(tgt)}"
+
 
 def main() -> None:
 	seen: dict[str, str] = {}
@@ -484,6 +492,7 @@ def main() -> None:
 		path = base / name
 		path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 		print(f"Wrote {path} ({len(lines)} entries)")
+
 
 if __name__ == "__main__":
 	main()

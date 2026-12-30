@@ -1,0 +1,112 @@
+PROPRIETARY AND RESTRICTED-USE LICENSE
+bhcl_theme — Desk theme and pt-BR translations
+
+Proprietary — Copyright (c) 2026 StillPulse Tecnologia LTDA and contributors.
+All rights reserved, except as expressly provided in Sections 4 and 5 below.
+
+1. DEFINITIONS
+
+"Software" means the bhcl_theme application, including source code, style
+sheets, scripts, translation files, configuration files, documentation and other
+artifacts contained in this repository.
+
+"Owner" means StillPulse Tecnologia LTDA, the company holding the property
+rights in the Software.
+
+"Licensee" means any natural or legal person who has been given access to the
+Software with the express written authorization of the Owner.
+
+"Third-Party Components" means the Frappe Framework, on which the Software
+depends, and ERPNext, whose interface it styles and translates, as detailed in
+Section 4.
+
+Logos, brand names and trademarks of third parties that appear in this
+repository remain the property of their holders and are not licensed here.
+
+2. GRANT OF RESTRICTED USE
+
+With the express written authorization of the Owner, the Licensee is granted a
+limited, non-exclusive, non-transferable and revocable right to install and use
+the Software solely for internal purposes, under the terms and conditions set
+out herein.
+
+Nothing in this license transfers to the Licensee ownership of the Software or
+of any intellectual property right relating to it.
+
+3. RESTRICTIONS
+
+Unless the Owner has given prior express written authorization, no person may:
+
+  a) copy, reproduce, duplicate or store the Software, in whole or in part, by
+     any means or in any format;
+  b) distribute, sublicense, rent, assign, lend or otherwise make the Software
+     available to third parties;
+  c) modify, adapt, translate or create derivative works of the Software;
+  d) reverse engineer, decompile or disassemble the Software, except where
+     such practice is guaranteed by mandatory law or by the Third-Party
+     Components referred to in Section 4;
+  e) remove, obscure or alter copyright notices, trademarks or other
+     ownership notices contained in the Software.
+
+Failure to comply with these restrictions constitutes copyright infringement
+and subjects the infringer to the applicable civil and criminal sanctions,
+without prejudice to any compensation for losses and damages.
+
+4. THIRD-PARTY COMPONENTS AND LIMITS OF THIS LICENSE
+
+The Software is built on the Frappe Framework, licensed under the MIT License.
+It also styles the interface of ERPNext, licensed under the GNU General Public
+License version 3 (GPLv3), and translates strings of both into Brazilian
+Portuguese.
+
+The restrictions imposed in Sections 2 and 3 apply solely to the original code
+authored for this Software. They do NOT restrict, suppress or replace the rights
+and obligations established:
+
+  a) by the MIT License of the Frappe Framework, as to the portions that derive
+     from it or depend on it; and
+
+  b) by the GNU GPLv3 of ERPNext, as to any portion that constitutes a work
+     derived from or combined with ERPNext.
+
+In case of conflict, the license of the Third-Party Component prevails for the
+portions it covers.
+
+5. EARLIER RELEASES UNDER THE MIT LICENSE
+
+Up to the adoption of this license, the Software declared the MIT License
+(app_license = "mit", publisher Gregory Cardoso). This license applies from the
+version that introduces it onwards. It does not revoke or limit the rights
+granted under the MIT License over copies of earlier versions already released.
+
+6. INTELLECTUAL PROPERTY
+
+The Software, including its structure, organization, original source code and
+documentation, is protected by copyright law and other applicable intellectual
+property rules. All rights not expressly granted in this license remain
+reserved to the Owner.
+
+7. DISCLAIMER OF WARRANTIES
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTIES OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING, WITHOUT LIMITATION, WARRANTIES OF MERCHANTABILITY, FITNESS
+FOR A PARTICULAR PURPOSE AND NON-INFRINGEMENT OF THIRD-PARTY RIGHTS.
+
+8. LIMITATION OF LIABILITY
+
+IN NO EVENT SHALL THE OWNER BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+SPECIAL OR CONSEQUENTIAL DAMAGES ARISING FROM THE USE OF OR INABILITY TO USE THE
+SOFTWARE.
+
+9. TERMINATION
+
+This license remains in force until terminated. The Owner may terminate it at
+any time, by notice, if the Licensee breaches any of its provisions. Upon
+termination, the Licensee must immediately cease all use of the Software and
+delete all copies in its possession.
+
+10. GOVERNING LAW AND VENUE
+
+This license is governed by the laws of the Federative Republic of Brazil. The
+courts of the Owner's domicile are elected to settle any disputes arising from
+it, waiving any other, however privileged.

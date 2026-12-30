@@ -105,7 +105,7 @@
 		if (log.link) return log.link;
 		return frappe.utils.get_form_link(
 			log.document_type || "Notification Log",
-			log.document_name || log.name,
+			log.document_name || log.name
 		);
 	}
 
@@ -139,13 +139,15 @@
 			$badge.remove();
 		} else {
 			if (!$badge.length) {
-				$badge = $('<span class="bhcl-notif-badge" aria-hidden="true"></span>').appendTo($bell);
+				$badge = $('<span class="bhcl-notif-badge" aria-hidden="true"></span>').appendTo(
+					$bell
+				);
 			}
 			$badge.text(count >= 100 ? "99+" : count > 9 ? "9+" : String(count));
 		}
 		$bell.attr(
 			"aria-label",
-			count ? __("Notificações: {0} não lidas", [count]) : __("Notificações"),
+			count ? __("Notificações: {0} não lidas", [count]) : __("Notificações")
 		);
 		var prefix = count ? "(" + (count >= 100 ? "99+" : count) + ")" : "";
 		// antes do primeiro set_title não há título a reaplicar: o core quebraria em undefined.replace
@@ -180,12 +182,11 @@
 					'<button type="button" class="btn btn-xs btn-primary bhcl-action-open"></button>' +
 					'<button type="button" class="btn btn-xs btn-default bhcl-action-snooze"></button>' +
 					'<button type="button" class="btn-reset bhcl-action-close"></button>' +
-					"</div>",
+					"</div>"
 			);
 			$bar.find(".bhcl-action-open").text(__("Ver"));
 			$bar.find(".bhcl-action-snooze").text(__("Lembrar mais tarde"));
-			$bar
-				.find(".bhcl-action-close")
+			$bar.find(".bhcl-action-close")
 				.attr({ title: __("Fechar"), "aria-label": __("Fechar") })
 				.html(frappe.utils.icon("close", "sm"));
 			$(".sticky-top").first().append($bar);
@@ -193,15 +194,15 @@
 
 		$bar.data("latest", latest);
 		$bar.data("actions", actions);
-		$bar
-			.find(".bhcl-action-bar-text")
-			.text(
-				actions.length === 1
-					? __("Você tem 1 item aguardando sua ação: {0}", [plain_text(actions[0].subject, 90)])
-					: __("Você tem {0} itens aguardando sua ação.", [
-							actions.length >= 100 ? "99+" : actions.length,
-						]),
-			);
+		$bar.find(".bhcl-action-bar-text").text(
+			actions.length === 1
+				? __("Você tem 1 item aguardando sua ação: {0}", [
+						plain_text(actions[0].subject, 90),
+				  ])
+				: __("Você tem {0} itens aguardando sua ação.", [
+						actions.length >= 100 ? "99+" : actions.length,
+				  ])
+		);
 		$("body").addClass("bhcl-has-action-bar");
 	}
 
@@ -246,7 +247,7 @@
 						"</a>",
 					indicator: is_action(log) ? "orange" : "blue",
 				},
-				6,
+				6
 			);
 		} else {
 			frappe.show_alert(
@@ -257,7 +258,7 @@
 						"</a>",
 					indicator: logs.some(is_action) ? "orange" : "blue",
 				},
-				6,
+				6
 			);
 		}
 	}
@@ -340,7 +341,10 @@
 		});
 		$(document).on("click", ".bhcl-action-snooze", function () {
 			var latest = $(".bhcl-action-bar").data("latest");
-			write_key("localStorage", key("snooze"), { latest: latest, until: Date.now() + SNOOZE_MS });
+			write_key("localStorage", key("snooze"), {
+				latest: latest,
+				until: Date.now() + SNOOZE_MS,
+			});
 			refresh();
 		});
 		$(document).on("click", ".bhcl-action-close", function () {
