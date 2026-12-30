@@ -1,5 +1,5 @@
 PROPRIETARY AND RESTRICTED-USE LICENSE
-bhcl_theme — Desk theme, login page and pt-BR translations
+bhcl_theme — Desk theme and pt-BR translations
 
 Proprietary — Copyright (c) 2026 StillPulse Tecnologia LTDA and contributors.
 All rights reserved, except as expressly provided in Sections 4 and 5 below.

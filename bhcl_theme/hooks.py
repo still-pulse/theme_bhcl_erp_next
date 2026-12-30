@@ -1,7 +1,7 @@
 app_name = "bhcl_theme"
 app_title = "BHCL Theme"
 app_publisher = "StillPulse Tecnologia LTDA"
-app_description = "Desk theme (CSS), custom login page and pt-BR translations"
+app_description = "Desk theme (CSS) and pt-BR translations"
 app_email = "gregorycardosogravinez@gmail.com"
 app_license = "Proprietary"
 

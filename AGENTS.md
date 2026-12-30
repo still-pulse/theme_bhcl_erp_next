@@ -23,8 +23,8 @@ Common rules, the same for every app:
 
 ## This app
 
-- Frappe v15 app with the Desk theme (CSS and JS), the custom `/login` page and the pt-BR translations. It has no
-  DocTypes and no patches; `required_apps` is Frappe only. See [README.md](README.md).
+- Frappe v15 app with the Desk theme (CSS and JS) and the pt-BR translations. It has no
+  DocTypes, patches or web pages; `required_apps` is Frappe only. See [README.md](README.md).
 - When you change a CSS or JS file, change the `?v=` cache buster of the includes in `bhcl_theme/hooks.py`.
 - `translations/pt-BR.csv` and `translations/pt.csv` are identical: edit both.
 - User-facing text stays in pt-BR.
