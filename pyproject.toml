@@ -3,7 +3,7 @@ name = "bhcl_theme"
 authors = [
     { name = "Gregory Cardoso", email = "gregorycardosogravinez@gmail.com"}
 ]
-description = "Tema visual do Desk (CSS, login customizado, traducoes pt-BR) do Next BHCL"
+description = "Desk theme (CSS), custom login page and pt-BR translations"
 requires-python = ">=3.11"
 readme = "README.md"
 dynamic = ["version"]

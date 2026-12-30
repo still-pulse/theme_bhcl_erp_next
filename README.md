@@ -46,13 +46,13 @@ Repositório: [still-pulse/theme_bhcl_erp_next](https://github.com/still-pulse/t
   linha), em português do Brasil, com os dois arquivos idênticos (o `pt.csv` é cópia, como fallback do idioma
   `pt`). Cobrem Estoque, Compras (Material Request, RFQ, Supplier Quotation, Purchase Order/Receipt/Invoice), formatos
   de badge (`{} To Receive` → `{} A receber`), rótulos de workspace e da UI do Desk.
-- **Scripts** (`scripts/`, 9 arquivos): utilitários manuais de localização, ver [Scripts](#scripts).
+- **Scripts** (`scripts/`, 4 arquivos): utilitários manuais de localização, ver [Scripts](#scripts).
 
 ## Requisitos
 
 - Frappe v15 (`frappe>=15.0.0,<16.0.0`, em `[tool.bench.frappe-dependencies]` do `pyproject.toml`) e Python ≥ 3.11
   (`requires-python`).
-- Não declara `required_apps` no `hooks.py` e não importa nenhum outro app. O `pyproject.toml` não lista dependências
+- `required_apps` no `hooks.py`: só o Frappe (`frappe/frappe@version-15`). Não importa nenhum outro app. O `pyproject.toml` não lista dependências
   Python de runtime (`dependencies` só traz um comentário).
 - O JS cita o DocType `PDF OCR Document` do app opcional `pdf_ocr` (lista `INFO_DOCTYPES`); sem esse app, nada muda.
 
@@ -86,29 +86,21 @@ valor atual vem da v1.0.9).
 
 ### Traduções
 
-Os CSVs são carregados pelo Frappe como traduções do app. Para gravá-las como registros de `Translation` no site
-(necessário para chaves que o carregamento por app não cobre), use o `upsert_translations.py`. Ao acrescentar um
+Os CSVs são carregados pelo Frappe como traduções do app. Ao acrescentar um
 rótulo, edite os **dois** CSVs; o teste `test_traducoes_compras.py` do `integracoes_customizadas` lê esses arquivos.
 
 ### Scripts
 
 São rotinas avulsas para `bench --site <site> console` ou `python`, escritas para o ambiente de quem as criou: abrem
-o site com `frappe.init` depois de `os.chdir("/home/frappe/frappe-bench/sites")`. Quatro têm o site fixo
-(`osscesariolange.erpnext.com`, `audit`, `dump`, `fix_stock`, `upsert`), um usa `frontend` (`inspect_buying_shortcuts`) e
-três leem a variável `SITE` (padrão `frontend`). Confira o site antes de rodar: os `fix_*` e o `upsert` **gravam**
-no banco (`Translation`, `Workspace`, `Number Card`, `Dashboard Chart`) e fazem `frappe.db.commit()`.
+o site com `frappe.init` depois de `os.chdir("/home/frappe/frappe-bench/sites")`. `audit` e `dump` têm o site fixo
+(`osscesariolange.erpnext.com`) e `inspect_buying_shortcuts` usa `frontend`. Confira o site antes de rodar.
 
 | Script | O que faz |
 | --- | --- |
 | `build_pt_translations.py` | Gera `pt-BR.csv` e `pt.csv` a partir da lista `TRANSLATIONS` do próprio arquivo (461 chaves distintas). Não toca no banco. |
-| `upsert_translations.py` | Grava as linhas de `pt-BR.csv` como `Translation` pt-BR (cria ou atualiza), corrige "Warehouse" → "Armazém" e limpa o cache. |
 | `audit_translations.py` | Somente leitura: idioma do sistema e dos usuários, Workspace Stock, traduções faltantes, DocTypes e relatórios do Estoque sem tradução. |
 | `dump_stock_workspace.py` | Somente leitura: imprime nome, título, módulo e blocos de conteúdo do Workspace Stock. |
 | `inspect_buying_shortcuts.py` | Somente leitura: confere se formatos de badge (`{} To Receive`...) estão no dicionário pt-BR e lista atalhos dos Workspaces de compras. |
-| `fix_stock_workspace_pt.py` | Localiza o Workspace Stock: Number Cards, Dashboard Chart, atalhos, links e conteúdo. |
-| `fix_accounting_workspace_pt.py` | Idem para Accounting, Payables, Receivables e Financial Reports. |
-| `fix_users_payroll_crm_pt.py` | Idem para Users, Build, Tools, Integrations, Payroll, Salary Payout, Tax & Benefits, Employee Lifecycle, CRM, Support e Selling. |
-| `fix_workspace_badges_pt.py` | Traduz o `format` dos atalhos (badges) de todos os Workspaces públicos e do Buying. |
 
 > O `build_pt_translations.py` está defasado em relação aos CSVs: tem 461 chaves, os arquivos têm 745 (as 240 linhas
 > da v1.0.6 foram acrescentadas direto nos CSVs). Rodá-lo **sobrescreve** `pt-BR.csv` e `pt.csv` e perde essas
@@ -129,10 +121,11 @@ não oferece login social nem login por CPF (o `bhcl_site` documenta o link "Ent
 
 ```text
 bhcl_theme/
-├── CLAUDE.md                      instruções para agentes (local, ignorado pelo git)
+├── AGENTS.md, CLAUDE.md           instruções para agentes
+├── ci/                            comandos do CI (ci.sh, igual em todos os apps, e app.sh)
 ├── docs/CHANGELOG.md              histórico por versão
-├── scripts/                       9 utilitários de tradução e Workspace
-├── .github/workflows/linter.yml   commitlint, pre-commit/ruff, Semgrep e pip-audit (só em PR)
+├── scripts/                       4 utilitários de tradução e Workspace
+├── .github/workflows/             linter.yml (commitlint, pre-commit, Semgrep, pip-audit) e ci.yml (testes)
 ├── .pre-commit-config.yaml, .eslintrc, .editorconfig, commitlint.config.js
 └── bhcl_theme/
     ├── hooks.py                   app_include_css/js e cache-buster
@@ -140,7 +133,8 @@ bhcl_theme/
     ├── public/css/                desk_theme.css, desk_controls.css
     ├── public/js/                 desk_theme.js
     ├── public/images/             bhcl_logo.png
-    ├── translations/              pt-BR.csv, pt.csv (745 entradas)
+    ├── tests/                     testes de servidor
+    ├── translations/              pt-BR.csv, pt.csv
     └── www/                       login.html, login.py
 ```
 
@@ -148,8 +142,13 @@ A pasta `bhcl_theme/bhcl_theme/` (módulo Frappe) só tem `__init__.py`.
 
 ### Testes
 
-**O app não tem testes** (nenhum arquivo em `git ls-files` com "test" no caminho). Alterações no tema e na tela de
-login são conferidas à mão no navegador (Desk e `/login`, em celular e desktop). Para validar as traduções existe o
+Os testes de servidor ficam em `bhcl_theme/tests/` (página `/login`, assets incluídos no Desk e traduções):
+
+```bash
+bench --site <site de teste> run-tests --app bhcl_theme
+```
+
+O tema (CSS e JS) é conferido à mão no navegador (Desk e `/login`, em celular e desktop). Há também o
 `test_traducoes_compras.py` do `integracoes_customizadas`:
 
 ```bash
@@ -159,16 +158,15 @@ bench --site dev run-tests --module integracoes_customizadas.integracoes_customi
 ### Lint
 
 `.pre-commit-config.yaml` e o workflow rodam ruff, ruff-format, prettier, eslint e commitlint (mensagens
-convencionais). O `pyproject.toml` configura o ruff (tabs, `line-length = 110`, `target-version = "py311"`). Em
-2026-10-31, `env/bin/ruff check scripts bhcl_theme` aponta 1 erro (F601, chave repetida `"Your Shortcuts"` em
-`scripts/fix_users_payroll_crm_pt.py:72`) e `ruff format --check` reformataria 5 arquivos. O CI roda em Python 3.10,
-enquanto o app pede ≥ 3.11.
+convencionais), além do `semgrep scan` completo em Python 3.12. O `pyproject.toml` configura o ruff (tabs,
+`line-length = 110`, `target-version = "py311"`). Os comandos estão em `ci/ci.sh`.
 
 ## Documentação
 
 - [docs/CHANGELOG.md](docs/CHANGELOG.md): histórico por versão, com os limites do git.
-- Visão geral dos apps e das dependências entre eles: `CLAUDE.md` na raiz da bench.
+- Regras comuns aos apps: ver [AGENTS.md](AGENTS.md).
 
 ## Licença
 
-MIT, conforme `app_license = "mit"` no `hooks.py`. O repositório não tem arquivo de licença (`LICENSE`/`license.txt`).
+Proprietária. Copyright (c) 2026 StillPulse Tecnologia LTDA and contributors. Ver [license.txt](license.txt), que também
+trata das versões anteriores, declaradas sob MIT.

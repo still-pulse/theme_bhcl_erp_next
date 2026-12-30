@@ -1,6 +1,6 @@
 :root,
 [data-theme="light"] {
-	
+
 	--bhcl-teal-50: #f0fdfa;
 	--bhcl-teal-100: #e7f8f5;
 	--bhcl-teal-200: #99e0d4;
@@ -19,25 +19,25 @@
 	--bhcl-surface-2: #fbfdfc;
 	--bhcl-white: #ffffff;
 
-	
+
 	--primary: var(--bhcl-teal-600);
 	--primary-color: var(--bhcl-teal-600);
 	--brand-color: var(--bhcl-teal-600);
 	--btn-primary: var(--bhcl-teal-600);
 	--border-primary: var(--bhcl-teal-600);
 
-	
+
 	--bg-color: var(--bhcl-surface);
-	--subtle-fg: #eef2f1; 
+	--subtle-fg: #eef2f1;
 	--text-muted: var(--bhcl-muted);
 	--text-light: var(--bhcl-muted);
 	--text-color: var(--bhcl-ink-soft);
 	--heading-color: var(--bhcl-ink);
-	
+
 	--border-color: #cfd8d4;
 	--dark-border-color: #b7c4bf;
 	--table-border-color: #cfd8d4;
-	
+
 	--control-bg: #eef2f0;
 	--control-bg-on-gray: #e2e8e5;
 	--awesomplete-hover-bg: var(--bhcl-teal-100);
@@ -52,7 +52,7 @@
 	--btn-default-bg: var(--control-bg);
 	--btn-default-hover-bg: var(--control-bg-on-gray);
 
-	
+
 	--border-radius-tiny: 5px;
 	--border-radius-sm: 8px;
 	--border-radius: 10px;
@@ -62,7 +62,7 @@
 	--border-radius-2xl: 22px;
 	--border-radius-full: 999px;
 
-	
+
 	--shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
 	--shadow-base: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
 	--shadow-md: 0 4px 12px rgba(15, 23, 42, 0.06), 0 2px 4px rgba(15, 23, 42, 0.04);
@@ -70,11 +70,11 @@
 	--card-shadow: var(--shadow-sm);
 	--drop-shadow: var(--shadow-md);
 
-	
+
 	--focus-default: 0 0 0 3px rgba(13, 148, 136, 0.28);
 	--focus-ring: 0 0 0 2px var(--bhcl-white), 0 0 0 4px rgba(13, 148, 136, 0.35);
 
-	
+
 	--weight-regular: 400;
 	--font-stack: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
 		"Helvetica Neue", Arial, sans-serif;
@@ -274,7 +274,7 @@ body {
 }
 
 #page-Workspaces .widget.shortcut-widget-box {
-	
+
 	padding: 12px 18px 12px 14px !important;
 	min-width: 0;
 	box-sizing: border-box;
@@ -317,7 +317,7 @@ body {
 	justify-content: flex-end;
 	gap: 8px;
 	min-width: 0;
-	
+
 	padding-inline-end: 2px;
 	margin: 0;
 }
