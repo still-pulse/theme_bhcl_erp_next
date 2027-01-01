@@ -49,12 +49,11 @@
 	function unpin_workspace_footer(footer, page) {
 		if (!footer.closest(".page-head")) return;
 
-		// The host exists only to hold the footer inside the page head: it leaves with it.
 		var host = footer.closest(".bhcl-workspace-actions-host");
 		footer.classList.remove("bhcl-workspace-actions");
-		if (host) host.remove();
 
-		// Back to where it was; if the workspace was rendered again and that place is gone, to the content.
+		// Back to where it was; if the workspace was rendered again and that place is gone, to the content. The
+		// host goes away only after the footer is placed somewhere, otherwise it would leave the page with it.
 		var target = page.querySelector(".layout-main-section");
 		if (home && home.parent.isConnected) target = home.parent;
 		if (target) {
@@ -63,6 +62,7 @@
 				next = home.next;
 			}
 			target.insertBefore(footer, next);
+			if (host) host.remove();
 		}
 		home = null;
 	}
