@@ -171,10 +171,15 @@ body {
 	box-shadow: 0 0 0 2px var(--bhcl-white), 0 0 0 3px rgba(13, 148, 136, 0.25);
 }
 
-.layout-side-section {
-	background: var(--bhcl-surface-2);
-	border-right: 1px solid var(--bhcl-line);
-	padding-top: 16px;
+/* Left column of the Desk (.col-lg-2). Below 992px Bootstrap gives it the whole row and it is empty — the
+   menu becomes the overlay sidebar —, so the surface, the border and the 16px padding would draw an empty
+   strip between the page head and the content card. */
+@media (min-width: 992px) {
+	.layout-side-section {
+		background: var(--bhcl-surface-2);
+		border-right: 1px solid var(--bhcl-line);
+		padding-top: 16px;
+	}
 }
 
 .desk-sidebar .standard-sidebar-item {

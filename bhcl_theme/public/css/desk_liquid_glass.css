@@ -226,9 +226,15 @@ body {
 }
 
 /* No mobile, o backdrop-filter da seção cria um contexto de empilhamento e
-   prende a sidebar fixa abaixo do page-head. O efeito glass passa para o painel. */
+   prende a sidebar fixa abaixo do page-head. O efeito glass passa para o painel.
+   Abaixo de 992px a seção ocupa a linha inteira e fica vazia (o menu é o painel
+   sobreposto): sem tirar fundo, borda e sombra, elas desenham uma faixa vazia
+   entre o cabeçalho e o conteúdo. */
 @media (max-width: 991px) {
 	.layout-side-section {
+		background: none !important;
+		border: 0 !important;
+		box-shadow: none !important;
 		-webkit-backdrop-filter: none !important;
 		backdrop-filter: none !important;
 	}
