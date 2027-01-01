@@ -17,9 +17,11 @@ Repositório: [still-pulse/theme_bhcl_erp_next](https://github.com/still-pulse/t
 - **Controles Check e Radio** (`public/css/desk_controls.css`, 197 linhas): checkbox e radio com miolo visível (fundo
   teal e check branco quando marcados; anel e miolo no radio) que não se perdem no `:focus`. Carrega depois do
   `desk_theme.css`.
-- **Botões do Workspace no page-head** (`public/js/desk_theme.js`, 1º bloco): move o rodapé do Workspace (Editar,
-  + Novo) para o `.page-head` fixo, em vez de flutuar sobre o conteúdo. Roda em `page-change`, `form-refresh` e
-  `ready`, com novas tentativas após 50, 200 e 500 ms porque o Workspace renderiza depois.
+- **Botões do Workspace no page-head** (`public/js/desk_theme.js`, 1º bloco): no computador, move o rodapé do Workspace
+  (Editar, + Novo) para o `.page-head` fixo, em vez de flutuar sobre o conteúdo; no celular (abaixo de 768 px) os
+  botões ficam onde o Frappe os põe, no fim do conteúdo, porque no cabeçalho eles quebram a linha e cobrem o conteúdo.
+  Roda em `page-change`, `form-refresh`, `ready` e na troca de largura (girar o celular), com novas tentativas após
+  50, 200 e 500 ms porque o Workspace renderiza depois.
 - **Notificações em três níveis** (`desk_theme.js`, 2º bloco; estilos no fim do `desk_theme.css`):
   - **Badge e título da aba, sempre:** contagem de não lidas no sino (`9+` acima de 9, `99+` a partir de 100), `aria-label`
     com a contagem e prefixo `(n)` no título da aba.
