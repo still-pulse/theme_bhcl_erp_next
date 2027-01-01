@@ -1,10 +1,23 @@
 (function () {
+	// Frappe's own breakpoint: below it the page head has no room for the workspace buttons.
+	var DESKTOP = "(min-width: 768px)";
+	var desktop = window.matchMedia(DESKTOP);
+	// Where the footer was before the move, to put it back when the window narrows (rotation, resize).
+	var home = null;
+
 	function pin_workspace_footer() {
 		var page = document.getElementById("page-Workspaces");
 		if (!page) return;
 
 		var footer = page.querySelector(".workspace-footer");
 		if (!footer) return;
+
+		// On a phone the buttons stay where Frappe puts them, at the bottom right of the content: inside the
+		// page head they wrap below its fixed height and cover the content.
+		if (!desktop.matches) {
+			unpin_workspace_footer(footer, page);
+			return;
+		}
 
 		var headContent =
 			page.querySelector(".page-head .page-head-content") ||
@@ -28,8 +41,30 @@
 			headContent.appendChild(host);
 		}
 
+		home = { parent: footer.parentNode, next: footer.nextSibling };
 		footer.classList.add("bhcl-workspace-actions");
 		host.appendChild(footer);
+	}
+
+	function unpin_workspace_footer(footer, page) {
+		if (!footer.closest(".page-head")) return;
+
+		var host = footer.closest(".bhcl-workspace-actions-host");
+		footer.classList.remove("bhcl-workspace-actions");
+
+		// Back to where it was; if the workspace was rendered again and that place is gone, to the content. The
+		// host goes away only after the footer is placed somewhere, otherwise it would leave the page with it.
+		var target = page.querySelector(".layout-main-section");
+		if (home && home.parent.isConnected) target = home.parent;
+		if (target) {
+			var next = null;
+			if (home && home.next && home.next.parentNode === target) {
+				next = home.next;
+			}
+			target.insertBefore(footer, next);
+			if (host) host.remove();
+		}
+		home = null;
 	}
 
 	function schedule_pin() {
@@ -43,6 +78,9 @@
 	$(document).on("form-refresh", schedule_pin);
 	// frappe.ready só existe no site (website); no Desk usamos o ready do jQuery
 	$(document).ready(schedule_pin);
+	// Rotating the phone or narrowing the window changes the side: the footer enters the head or goes back.
+	if (desktop.addEventListener) desktop.addEventListener("change", schedule_pin);
+	else if (desktop.addListener) desktop.addListener(schedule_pin);
 })();
 
 // Notificações em três níveis: badge com contagem + título da aba (sempre), toast e sino balançando
