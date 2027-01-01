@@ -15,7 +15,7 @@
 		// On a phone the buttons stay where Frappe puts them, at the bottom right of the content: inside the
 		// page head they wrap below its fixed height and cover the content.
 		if (!desktop.matches) {
-			unpin_workspace_footer(footer);
+			unpin_workspace_footer(footer, page);
 			return;
 		}
 
@@ -46,13 +46,23 @@
 		host.appendChild(footer);
 	}
 
-	function unpin_workspace_footer(footer) {
+	function unpin_workspace_footer(footer, page) {
 		if (!footer.closest(".page-head")) return;
 
+		// The host exists only to hold the footer inside the page head: it leaves with it.
+		var host = footer.closest(".bhcl-workspace-actions-host");
 		footer.classList.remove("bhcl-workspace-actions");
-		if (home && home.parent.isConnected) {
-			var next = home.next && home.next.parentNode === home.parent ? home.next : null;
-			home.parent.insertBefore(footer, next);
+		if (host) host.remove();
+
+		// Back to where it was; if the workspace was rendered again and that place is gone, to the content.
+		var target = page.querySelector(".layout-main-section");
+		if (home && home.parent.isConnected) target = home.parent;
+		if (target) {
+			var next = null;
+			if (home && home.next && home.next.parentNode === target) {
+				next = home.next;
+			}
+			target.insertBefore(footer, next);
 		}
 		home = null;
 	}
